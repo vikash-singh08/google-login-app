@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Login App — Firebase</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="container">
+    <!-- Setup Notice (hidden automatically once Client ID is set) -->
+    <div id="setup-banner" class="setup-banner hidden">
+      <strong>Setup required:</strong> Apna Google Client ID <code>app.js</code> mein dalein.
+      Abhi test karne ke liye niche <strong>Try Demo Login</strong> use karein.
+    </div>
+
+    <!-- Login Card -->
+    <section id="login-view" class="card">
+      <div class="logo-circle">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+          <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+      </div>
+
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Apne Google account se sign in karein</p>
+
+      <button id="google-login-btn" class="btn btn-google" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+          <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <div class="divider"><span>ya</span></div>
+
+      <button id="demo-login-btn" class="btn btn-secondary" type="button">
+        Try Demo Login
+      </button>
+
+      <p id="error-msg" class="error-msg hidden"></p>
+    </section>
+
+    <!-- Logged-In Profile Card -->
+    <section id="profile-view" class="card hidden">
+      <div class="profile-header">
+        <img id="user-avatar" class="avatar" src="" alt="Profile picture" />
+        <span id="auth-badge" class="badge">Google</span>
+      </div>
+
+      <h2 id="user-name">User Name</h2>
+      <p id="user-email" class="subtitle">user@example.com</p>
+
+      <div class="info-box">
+        <div class="info-row">
+          <span class="label">Status</span>
+          <span class="value status-ok">● Signed In</span>
+        </div>
+        <div class="info-row">
+          <span class="label">User ID</span>
+          <span id="user-id" class="value mono">-</span>
+        </div>
+      </div>
+
+      <details class="token-details">
+        <summary>Account Details (JSON)</summary>
+        <pre id="user-json"></pre>
+      </details>
+
+      <button id="logout-btn" class="btn btn-danger" type="button">
+        Sign Out
+      </button>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
